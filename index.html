@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In With Neynar - Fixed Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .auth-section {
+            margin: 30px 0;
+        }
+        
+        .siwn-button {
+            background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+        
+        .siwn-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+        }
+        
+        .siwn-button:active {
+            transform: translateY(0);
+        }
+        
+        .siwn-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .user-info {
+            display: none;
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 24px;
+            text-align: left;
+        }
+        
+        .user-info.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-bottom: 16px;
+            border: 3px solid #e5e7eb;
+        }
+        
+        .info-item {
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #374151;
+            display: inline-block;
+            width: 120px;
+        }
+        
+        .info-value {
+            color: #6b7280;
+            word-break: break-all;
+        }
+        
+        .logout-button {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: background 0.3s ease;
+            margin-right: 8px;
+        }
+        
+        .logout-button:hover {
+            background: #dc2626;
+        }
+        
+        .test-button {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            margin: 8px 4px;
+            transition: background 0.3s ease;
+        }
+        
+        .test-button:hover {
+            background: #059669;
+        }
+        
+        .features {
+            margin-top: 30px;
+            text-align: left;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .feature-icon {
+            width: 20px;
+            height: 20px;
+            background: #10b981;
+            border-radius: 50%;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+        
+        .status {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .status.success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .status.info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .instructions {
+            background: #f0f9ff;
+            border: 1px solid #e0f2fe;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: left;
+        }
+        
+        .instructions h3 {
+            color: #0c4a6e;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        
+        .instructions ol, .instructions ul {
+            color: #374151;
+            font-size: 14px;
+            line-height: 1.6;
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .instructions code {
+            background: #e5e7eb;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 12px;
+        }
+        
+        .debug-info {
+            background: #f3f4f6;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 12px;
+            text-align: left;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">FC</div>
+        <h1>Sign In With Neynar</h1>
+        <p class="subtitle">
+            Connect your Farcaster account for free. No gas fees required - Neynar sponsors your onchain registration.
+        </p>
+        
+        <div class="auth-section" id="authSection">
+            <button 
+                class="siwn-button" 
+                id="siwnButton"
+                onclick="startSIWN()"
+            >
+                <span>ðŸ”—</span>
+                Sign in with Neynar
+            </button>
+            
+            <div style="margin-top: 16px;">
+                <button class="test-button" onclick="testConnection()">
+                    Test Connection
+                </button>
+                <button class="test-button" onclick="clearData()" style="background: #6b7280;">
+                    Clear Data
+                </button>
+                <button class="test-button" onclick="toggleDebug()" style="background: #f59e0b;">
+                    Toggle Debug
+                </button>
+                <button class="test-button" onclick="tryOfficialSIWN()" style="background: #8b5cf6;">
+                    Try Official SIWN
+                </button>
+            </div>
+        </div>
+        
+        <div class="status" id="statusMessage" style="display: none;"></div>
+        
+        <div class="debug-info" id="debugInfo" style="display: none;">
+            <strong>Debug Log:</strong><br>
+            <div id="debugLog"></div>
+        </div>
+        
+        <div class="user-info" id="userInfo">
+            <img class="user-avatar" id="userAvatar" src="" alt="User Avatar">
+            <div class="info-item">
+                <span class="info-label">Username:</span>
+                <span class="info-value" id="username"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">FID:</span>
+                <span class="info-value" id="fid"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Display Name:</span>
+                <span class="info-value" id="displayName"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Signer UUID:</span>
+                <span class="info-value" id="signerUuid"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Followers:</span>
+                <span class="info-value" id="followers"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Following:</span>
+                <span class="info-value" id="following"></span>
+            </div>
+            <button class="logout-button" onclick="logout()">Logout</button>
+            <button class="test-button" onclick="testAPI()">Test API Call</button>
+            <button class="test-button" onclick="manualSignerEntry()" style="background: #f59e0b;">Add Signer</button>
+        </div>
+        
+        <div class="features">
+            <div class="feature-item">
+                <div class="feature-icon">âœ“</div>
+                <span>Free authentication - no gas fees</span>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">âœ“</div>
+                <span>Read and write permissions</span>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">âœ“</div>
+                <span>Seamless user experience</span>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">âœ“</div>
+                <span>Secure signer management</span>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3>How SIWN Works:</h3>
+            <ol>
+                <li>Click "Sign in with Neynar" button</li>
+                <li>Popup opens to app.neynar.com</li>
+                <li>Login with your Farcaster account</li>
+                <li>Authorize permissions for this app</li>
+                <li>Popup sends data back to this app</li>
+                <li>User info appears and you're logged in!</li>
+            </ol>
+            
+            <h3 style="margin-top: 20px; color: #dc2626;">Current Issues:</h3>
+            <ul style="margin-top: 10px; padding-left: 20px; color: #374151; font-size: 14px;">
+                <li style="margin-bottom: 8px;"><strong>Signer UUID Missing:</strong> User authentication works but signer creation fails</li>
+                <li style="margin-bottom: 8px;"><strong>Write Permissions:</strong> Need signer_uuid for casting/posting</li>
+                <li style="margin-bottom: 8px;"><strong>Flow Incomplete:</strong> SIWN flow not completing properly</li>
+            </ul>
+            
+            <h3 style="margin-top: 20px; color: #10b981;">Solutions to Try:</h3>
+            <ul style="margin-top: 10px; padding-left: 20px; color: #374151; font-size: 14px;">
+                <li style="margin-bottom: 8px;">ðŸ”„ Try "Official SIWN" button above (uses official widget)</li>
+                <li style="margin-bottom: 8px;">ðŸ”— Complete full flow - don't close popup early</li>
+                <li style="margin-bottom: 8px;">âš™ï¸ Make sure to grant write permissions</li>
+                <li style="margin-bottom: 8px;">ðŸŽ¯ Check popup doesn't get blocked</li>
+                <li style="margin-bottom: 8px;">ðŸ“ Add signer manually if you have one</li>
+            </ul>
+            
+            <h3 style="margin-top: 20px; color: #10b981;">Troubleshooting:</h3>
+            <ul style="margin-top: 10px; padding-left: 20px; color: #374151; font-size: 14px;">
+                <li style="margin-bottom: 8px;">âœ… HTTPS: Working</li>
+                <li style="margin-bottom: 8px;">âœ… Client ID: Set correctly</li>
+                <li style="margin-bottom: 8px;">âœ… Domain: Added to Neynar</li>
+                <li style="margin-bottom: 8px;">ðŸ”„ Callback: Enhanced handling</li>
+                <li style="margin-bottom: 8px;">ðŸ†• Alternative methods available</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Configuration - Correct SIWN endpoints
+        const CLIENT_ID = '4e9901c6-a885-49fd-ba39-51ef2db3dedc';
+        const NEYNAR_AUTH_URL = 'https://app.neynar.com/login'; // Back to /login endpoint
+        
+        // Global variables
+        let currentUser = null;
+        let currentSignerUuid = null;
+        let debugMode = false;
+        
+        // Debug logging
+        function debugLog(message) {
+            console.log('[SIWN]', message);
+            if (debugMode) {
+                const debugLogElement = document.getElementById('debugLog');
+                const timestamp = new Date().toLocaleTimeString();
+                debugLogElement.innerHTML += `[${timestamp}] ${message}<br>`;
+                debugLogElement.scrollTop = debugLogElement.scrollHeight;
+            }
+        }
+        
+        // Toggle debug mode
+        function toggleDebug() {
+            debugMode = !debugMode;
+            const debugInfo = document.getElementById('debugInfo');
+            debugInfo.style.display = debugMode ? 'block' : 'none';
+            showStatus(`Debug mode ${debugMode ? 'enabled' : 'disabled'}`, 'info');
+        }
+        
+        // Check if user is already logged in
+        window.addEventListener('load', function() {
+            debugLog('Page loaded, checking for saved user data');
+            
+            const savedUser = localStorage.getItem('siwn_user');
+            const savedSigner = localStorage.getItem('siwn_signer');
+            
+            if (savedUser && savedSigner) {
+                try {
+                    currentUser = JSON.parse(savedUser);
+                    currentSignerUuid = savedSigner;
+                    displayUserInfo(currentUser, currentSignerUuid);
+                    debugLog('Restored saved user session');
+                } catch (e) {
+                    debugLog('Error parsing saved user data: ' + e.message);
+                    localStorage.removeItem('siwn_user');
+                    localStorage.removeItem('siwn_signer');
+                }
+            }
+            
+            // Check for URL parameters (callback data)
+            checkForCallbackData();
+        });
+        
+        // Check for callback data in URL
+        function checkForCallbackData() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const hash = window.location.hash;
+            
+            debugLog('Checking URL for callback data');
+            debugLog('URL params: ' + window.location.search);
+            debugLog('URL hash: ' + hash);
+            
+            // Check various possible parameter names
+            const possibleParams = ['signer_uuid', 'fid', 'user', 'token', 'data', 'code'];
+            let foundData = false;
+            
+            possibleParams.forEach(param => {
+                if (urlParams.has(param)) {
+                    debugLog(`Found ${param} in URL: ${urlParams.get(param)}`);
+                    foundData = true;
+                }
+            });
+            
+            if (!foundData) {
+                debugLog('No callback data found in URL');
+            }
+        }
+        
+        // Start SIWN process
+        function startSIWN() {
+            debugLog('Starting SIWN authentication process');
+            showStatus('Opening Neynar authentication...', 'info');
+            
+            const button = document.getElementById('siwnButton');
+            button.disabled = true;
+            
+            // Use the correct SIWN parameters for /login endpoint
+            const params = new URLSearchParams({
+                client_id: CLIENT_ID,
+                redirect_uri: window.location.origin + window.location.pathname,
+                response_type: 'code',
+                scope: 'read write' // Use both read and write
+            });
+            
+            // Use the correct SIWN endpoint with proper parameters
+            const authUrl = `${NEYNAR_AUTH_URL}?${params.toString()}`;
+            debugLog('Auth URL: ' + authUrl);
+            
+            // Method 1: Try popup with correct dimensions
+            const popup = window.open(authUrl, 'neynar-siwn', 'width=600,height=800,scrollbars=yes,resizable=yes,centerscreen=yes');
+            
+            if (!popup) {
+                debugLog('Popup blocked, trying redirect method');
+                showStatus('Popup blocked. Redirecting to Neynar...', 'info');
+                
+                // Method 2: Direct redirect
+                setTimeout(() => {
+                    window.location.href = authUrl;
+                }, 2000);
+                return;
+            }
+            
+            // Listen for popup messages - Enhanced handler
+            const messageHandler = function(event) {
+                debugLog('Received message from: ' + event.origin);
+                debugLog('Message data: ' + JSON.stringify(event.data));
+                
+                if (event.origin !== 'https://app.neynar.com') {
+                    debugLog('Ignoring message from unknown origin: ' + event.origin);
+                    return;
+                }
+                
+                // Handle different response formats
+                if (event.data) {
+                    // Format 1: Complete SIWN success with signer
+                    if (event.data.type === 'SIWN_SUCCESS' && event.data.signer_uuid) {
+                        debugLog('Received complete SIWN_SUCCESS with signer');
+                        handleAuthSuccess({
+                            user: event.data.user,
+                            signer_uuid: event.data.signer_uuid
+                        });
+                        popup.close();
+                        window.removeEventListener('message', messageHandler);
+                        return;
+                    }
+                    
+                    // Format 2: SIWN success but check for signer
+                    if (event.data.type === 'SIWN_SUCCESS') {
+                        debugLog('Received SIWN_SUCCESS, checking for signer');
+                        if (event.data.signer_uuid) {
+                            handleAuthSuccess(event.data);
+                        } else {
+                            // Request signer creation
+                            requestSignerCreation(event.data.user || event.data);
+                        }
+                        popup.close();
+                        window.removeEventListener('message', messageHandler);
+                        return;
+                    }
+                    
+                    if (event.data.type === 'SIWN_ERROR') {
+                        debugLog('Received SIWN_ERROR: ' + JSON.stringify(event.data));
+                        handleAuthError(event.data);
+                        popup.close();
+                        window.removeEventListener('message', messageHandler);
+                        return;
+                    }
+                    
+                    // Format 3: Direct data with signer_uuid (what we want)
+                    if (event.data.signer_uuid && event.data.user) {
+                        debugLog('Received direct data with signer_uuid');
+                        handleAuthSuccess({
+                            user: event.data.user,
+                            signer_uuid: event.data.signer_uuid
+                        });
+                        popup.close();
+                        window.removeEventListener('message', messageHandler);
+                        return;
+                    }
+                    
+                    // Format 4: User authentication data without signer (your current case)
+                    if (event.data.is_authenticated && event.data.user && !event.data.signer_uuid) {
+                        debugLog('Received user data without signer - requesting signer creation');
+                        showStatus('User authenticated! Creating signer for write access...', 'info');
+                        requestSignerCreation(event.data.user);
+                        // Don't close popup yet, wait for signer
+                        return;
+                    }
+                    
+                    // Format 5: Just signer data (follow-up message)
+                    if (event.data.signer_uuid && !event.data.user && currentUser) {
+                        debugLog('Received signer for existing user');
+                        handleAuthSuccess({
+                            user: currentUser,
+                            signer_uuid: event.data.signer_uuid
+                        });
+                        popup.close();
+                        window.removeEventListener('message', messageHandler);
+                        return;
+                    }
+                }
+            };
+            
+            window.addEventListener('message', messageHandler);
+            
+            // Check if popup is manually closed
+            const checkClosed = setInterval(function() {
+                if (popup.closed) {
+                    debugLog('Popup was closed manually');
+                    clearInterval(checkClosed);
+                    window.removeEventListener('message', messageHandler);
+                    button.disabled = false;
+                    showStatus('Authentication cancelled', 'error');
+                }
+            }, 1000);
+            
+            // Timeout fallback
+            setTimeout(() => {
+                if (!popup.closed) {
+                    debugLog('Authentication timeout, trying manual method');
+                    showStatus('Taking too long? Try alternative method or manual entry.', 'info');
+                    
+                    // Enable button again
+                    button.disabled = false;
+                }
+            }, 30000);
+        }
+        
+        // Request signer creation - New enhanced function
+        function requestSignerCreation(user) {
+            debugLog('Requesting signer creation for user: ' + user.username);
+            showStatus('Creating write permissions (signer)...', 'info');
+            
+            // Store user temporarily
+            window.tempUser = user;
+            
+            // The user needs to complete the signer creation flow
+            // This typically happens automatically in the SIWN flow, but if it doesn't,
+            // we need to guide the user to complete it
+            
+            showStatus('Please complete the authorization in the popup to get write permissions...', 'info');
+            
+            // Set a timeout to check if signer was created
+            setTimeout(() => {
+                if (!currentSignerUuid || currentSignerUuid.startsWith('pending-') || currentSignerUuid.startsWith('readonly-')) {
+                    debugLog('Signer creation may have failed or timed out');
+                    showStatus('Write permissions not granted. You can still use read-only features.', 'error');
+                    
+                    // Create mock signer for demo purposes
+                    const mockSignerUuid = 'readonly-' + Date.now();
+                    handleAuthSuccess({
+                        user: user,
+                        signer_uuid: mockSignerUuid
+                    });
+                }
+            }, 15000); // Give 15 seconds for signer creation
+        }
+        
+        // Request signer for authenticated user (kept for compatibility)
+        function requestSignerForUser(user) {
+            return requestSignerCreation(user);
+        }
+        
+        // Handle successful authentication
+        function handleAuthSuccess(data) {
+            debugLog('Handling auth success: ' + JSON.stringify(data));
+            
+            if (data.user) {
+                currentUser = data.user;
+                currentSignerUuid = data.signer_uuid || null;
+                
+                // Save to localStorage
+                localStorage.setItem('siwn_user', JSON.stringify(currentUser));
+                if (currentSignerUuid) {
+                    localStorage.setItem('siwn_signer', currentSignerUuid);
+                }
+                
+                displayUserInfo(currentUser, currentSignerUuid);
+                
+                if (currentSignerUuid && !currentSignerUuid.startsWith('pending-') && !currentSignerUuid.startsWith('readonly-')) {
+                    showStatus('Successfully signed in with full permissions!', 'success');
+                } else {
+                    showStatus('Signed in with read-only access. Write permissions may be limited.', 'info');
+                }
+            } else {
+                debugLog('Invalid success data format - missing user');
+                showStatus('Authentication succeeded but user data is missing', 'error');
+            }
+        }
+        
+        // Handle authentication error
+        function handleAuthError(error) {
+            debugLog('Handling auth error: ' + JSON.stringify(error));
+            showStatus(`Authentication failed: ${error.message || 'Unknown error'}`, 'error');
+        }
+        
+        // Display user information
+        function displayUserInfo(user, signerUuid) {
+            const userInfo = document.getElementById('userInfo');
+            const authSection = document.getElementById('authSection');
+            
+            // Hide auth button and show user info
+            authSection.style.display = 'none';
+            userInfo.classList.add('show');
+            
+            // Populate user data
+            document.getElementById('userAvatar').src = user.pfp_url || 'https://via.placeholder.com/60';
+            document.getElementById('username').textContent = user.username || 'N/A';
+            document.getElementById('fid').textContent = user.fid || 'N/A';
+            document.getElementById('displayName').textContent = user.display_name || 'N/A';
+            
+            // Handle signer display
+            const signerElement = document.getElementById('signerUuid');
+            if (signerUuid && !signerUuid.startsWith('pending-') && !signerUuid.startsWith('readonly-')) {
+                signerElement.textContent = signerUuid;
+                signerElement.style.color = '#10b981'; // green
+            } else if (signerUuid && (signerUuid.startsWith('pending-') || signerUuid.startsWith('readonly-'))) {
+                signerElement.textContent = 'Read Only Mode';
+                signerElement.style.color = '#f59e0b'; // orange
+            } else {
+                signerElement.textContent = 'Not Available';
+                signerElement.style.color = '#ef4444'; // red
+            }
+            
+            document.getElementById('followers').textContent = user.follower_count || '0';
+            document.getElementById('following').textContent = user.following_count || '0';
+            
+            debugLog('User info displayed successfully');
+            
+            // Add additional user info if available
+            if (user.verified_addresses) {
+                addExtraUserInfo(user);
+            }
+        }
+        
+        // Add extra user information
+        function addExtraUserInfo(user) {
+            const userInfo = document.getElementById('userInfo');
+            
+            // Add verified addresses if available
+            if (user.verified_addresses && user.verified_addresses.eth_addresses) {
+                const ethDiv = document.createElement('div');
+                ethDiv.className = 'info-item';
+                ethDiv.innerHTML = `
+                    <span class="info-label">ETH Address:</span>
+                    <span class="info-value">${user.verified_addresses.eth_addresses[0] || 'None'}</span>
+                `;
+                userInfo.insertBefore(ethDiv, userInfo.querySelector('.logout-button'));
+            }
+            
+            // Add bio if available
+            if (user.profile && user.profile.bio && user.profile.bio.text) {
+                const bioDiv = document.createElement('div');
+                bioDiv.className = 'info-item';
+                bioDiv.innerHTML = `
+                    <span class="info-label">Bio:</span>
+                    <span class="info-value">${user.profile.bio.text}</span>
+                `;
+                userInfo.insertBefore(bioDiv, userInfo.querySelector('.logout-button'));
+            }
+            
+            // Add score if available
+            if (user.score) {
+                const scoreDiv = document.createElement('div');
+                scoreDiv.className = 'info-item';
+                scoreDiv.innerHTML = `
+                    <span class="info-label">Score:</span>
+                    <span class="info-value">${user.score}</span>
+                `;
+                userInfo.insertBefore(scoreDiv, userInfo.querySelector('.logout-button'));
+            }
+        }
+        
+        // Logout function
+        function logout() {
+            debugLog('Logging out user');
+            
+            // Clear stored data
+            currentUser = null;
+            currentSignerUuid = null;
+            localStorage.removeItem('siwn_user');
+            localStorage.removeItem('siwn_signer');
+            
+            // Hide user info and show auth section
+            document.getElementById('userInfo').classList.remove('show');
+            document.getElementById('authSection').style.display = 'block';
+            document.getElementById('siwnButton').disabled = false;
+            
+            hideStatus();
+            showStatus('Successfully logged out!', 'success');
+            setTimeout(hideStatus, 3000);
+        }
+        
+        // Clear all data
+        function clearData() {
+            localStorage.clear();
+            location.reload();
+        }
+        
+        // Test connection
+        function testConnection() {
+            debugLog('Testing connection...');
+            
+            const checks = [
+                { name: 'HTTPS', pass: location.protocol === 'https:', message: 'Page must be served over HTTPS' },
+                { name: 'Client ID', pass: CLIENT_ID !== 'YOUR_CLIENT_ID_HERE', message: 'Client ID not set' },
+                { name: 'Domain', pass: !location.hostname.includes('localhost'), message: 'Localhost may not work' },
+                { name: 'Local Storage', pass: typeof(Storage) !== 'undefined', message: 'Local storage not supported' }
+            ];
+            
+            let allPassed = true;
+            let statusMessage = 'Connection Test Results:\n\n';
+            
+            checks.forEach(check => {
+                const status = check.pass ? 'âœ…' : 'âŒ';
+                statusMessage += `${status} ${check.name}: ${check.pass ? 'OK' : check.message}\n`;
+                if (!check.pass) allPassed = false;
+                debugLog(`Check ${check.name}: ${check.pass ? 'PASS' : 'FAIL'}`);
+            });
+            
+            console.log(statusMessage);
+            alert(statusMessage);
+            
+            if (allPassed) {
+                showStatus('All checks passed! SIWN should work.', 'success');
+            } else {
+                showStatus('Some checks failed. Please fix the issues above.', 'error');
+            }
+        }
+        
+        // Try using official SIWN button approach
+        function tryOfficialSIWN() {
+            debugLog('Trying official SIWN button approach');
+            showStatus('Loading official SIWN button...', 'info');
+            
+            // Create a temporary container for the official SIWN button
+            const tempContainer = document.createElement('div');
+            tempContainer.innerHTML = `
+                <div style="margin: 20px 0; padding: 20px; border: 1px solid #e5e7eb; border-radius: 8px;">
+                    <h4 style="margin-bottom: 15px;">Official SIWN Button:</h4>
+                    <div 
+                        class="neynar_signin"
+                        data-client_id="${CLIENT_ID}"
+                        data-success-callback="onSignInSuccess"
+                        data-error-callback="onSignInError"
+                        data-theme="light"
+                        data-variant="neynar"
+                        data-logo_size="20px"
+                        data-height="40px"
+                        data-width="200px"
+                    ></div>
+                    <p style="font-size: 12px; color: #666; margin-top: 10px;">
+                        This uses the official Neynar SIWN button widget.
+                    </p>
+                </div>
+            `;
+            
+            // Add to page
+            const authSection = document.getElementById('authSection');
+            authSection.appendChild(tempContainer);
+            
+            // Define callbacks
+            window.onSignInSuccess = function(data) {
+                debugLog('Official SIWN Success: ' + JSON.stringify(data));
+                if (data.signer_uuid) {
+                    handleAuthSuccess(data);
+                    showStatus('âœ… Success with official SIWN button!', 'success');
+                } else {
+                    showStatus('âš ï¸ Success but no signer_uuid received', 'error');
+                }
+                authSection.removeChild(tempContainer);
+            };
+            
+            window.onSignInError = function(error) {
+                debugLog('Official SIWN Error: ' + JSON.stringify(error));
+                showStatus('âŒ Official SIWN failed: ' + (error.message || 'Unknown error'), 'error');
+                authSection.removeChild(tempContainer);
+            };
+            
+            // Load the official SIWN script
+            if (!document.getElementById('neynar-siwn-script')) {
+                const script = document.createElement('script');
+                script.id = 'neynar-siwn-script';
+                script.src = 'https://neynarxyz.github.io/siwn/raw/1.2.0/index.js';
+                script.async = true;
+                script.onload = function() {
+                    debugLog('Official SIWN script loaded');
+                    showStatus('Official SIWN button loaded. Try clicking it!', 'info');
+                };
+                script.onerror = function() {
+                    debugLog('Failed to load official SIWN script');
+                    showStatus('Failed to load official SIWN script', 'error');
+                    authSection.removeChild(tempContainer);
+                };
+                document.head.appendChild(script);
+            } else {
+                showStatus('Official SIWN button ready!', 'info');
+            }
+            
+            // Remove after timeout
+            setTimeout(() => {
+                try {
+                    if (authSection.contains(tempContainer)) {
+                        authSection.removeChild(tempContainer);
+                        showStatus('Official SIWN button timed out', 'error');
+                    }
+                } catch (e) {
+                    debugLog('Error removing official SIWN button: ' + e.message);
+                }
+            }, 60000);
+        }
+        
+        // Add manual signer entry function
+        function manualSignerEntry() {
+            const signerUuid = prompt('Enter your signer_uuid from Neynar (if you have one):');
+            if (signerUuid && currentUser) {
+                debugLog('Manual signer entry: ' + signerUuid);
+                currentSignerUuid = signerUuid;
+                localStorage.setItem('siwn_signer', signerUuid);
+                
+                // Update display
+                document.getElementById('signerUuid').textContent = signerUuid;
+                document.getElementById('signerUuid').style.color = '#10b981';
+                
+                showStatus('Signer UUID added manually!', 'success');
+            } else if (!currentUser) {
+                showStatus('Please sign in first!', 'error');
+            }
+        }
+        
+        // Test API call
+        function testAPI() {
+            if (!currentSignerUuid) {
+                showStatus('Please sign in first!', 'error');
+                return;
+            }
+            
+            debugLog('Testing API call with signer: ' + currentSignerUuid);
+            
+            if (currentSignerUuid.startsWith('pending-') || currentSignerUuid.startsWith('readonly-')) {
+                showStatus(`Limited access with signer: ${currentSignerUuid.substring(0, 12)}... (Read-only mode)`, 'info');
+            } else {
+                showStatus(`Ready to make API calls with signer: ${currentSignerUuid.substring(0, 8)}...`, 'success');
+            }
+            
+            // Here you would make actual API calls to Neynar
+            // Example:
+            /*
+            fetch('https://api.neynar.com/v2/farcaster/cast', {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Bearer YOUR_API_KEY',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    signer_uuid: currentSignerUuid,
+                    text: 'Hello from SIWN demo!'
+                })
+            });
+            */
+        }
+        
+        // Manual data entry for testing
+        function manualEntry() {
+            const signerUuid = prompt('Enter signer_uuid from Neynar:');
+            const fid = prompt('Enter your FID:');
+            
+            if (signerUuid && fid) {
+                // Create mock user data
+                const mockUser = {
+                    fid: parseInt(fid),
+                    username: 'testuser',
+                    display_name: 'Test User',
+                    pfp_url: 'https://via.placeholder.com/60',
+                    follower_count: 0,
+                    following_count: 0
+                };
+                
+                handleAuthSuccess({
+                    user: mockUser,
+                    signer_uuid: signerUuid
+                });
+            }
+        }
+        
+        // Utility functions for status messages
+        function showStatus(message, type) {
+            const statusElement = document.getElementById('statusMessage');
+            statusElement.innerHTML = message;
+            statusElement.className = `status ${type}`;
+            statusElement.style.display = 'block';
+            debugLog(`Status ${type}: ${message}`);
+        }
+        
+        function hideStatus() {
+            document.getElementById('statusMessage').style.display = 'none';
+        }
+        
+        // Handle keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                hideStatus();
+            } else if (e.ctrlKey && e.key === 'd') {
+                e.preventDefault();
+                toggleDebug();
+            }
+        });
+        
+        // Add manual entry button for testing after delay
+        setTimeout(() => {
+            if (!currentUser) {
+                const authSection = document.getElementById('authSection');
+                const manualButton = document.createElement('button');
+                manualButton.textContent = 'Manual Entry (Testing)';
+                manualButton.className = 'test-button';
+                manualButton.style.background = '#f59e0b';
+                manualButton.style.marginTop = '10px';
+                manualButton.onclick = manualEntry;
+                authSection.appendChild(manualButton);
+            }
+        }, 5000);
+        
+        // Auto-enable debug mode for testing
+        setTimeout(() => {
+            if (!debugMode) {
+                toggleDebug();
+            }
+        }, 1000);
+    </script>
+</body>
+
+</html> 
+
+
+
+
+
+
+
+
+
+
+
+
+
